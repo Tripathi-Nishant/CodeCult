@@ -50,7 +50,12 @@
 * { -webkit-tap-highlight-color: transparent; }
 
 html {
-  scroll-behavior: smooth;
+  /* Native smooth scrolling is deliberately NOT set here. Lenis drives the
+     scroll position itself every frame; with `scroll-behavior: smooth` the
+     browser *also* animates toward each of those positions, and the two
+     easings fight each other -- that is what makes the wheel feel laggy and
+     rubbery. Native smooth is re-enabled below for the cases where Lenis is
+     switched off (touch devices and reduced-motion). */
   color-scheme: dark;
 }
 
@@ -60,7 +65,35 @@ body {
   color: var(--color-chalk);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* `clip` rather than `hidden`: overflow-x:hidden on <body> promotes it to a
+     scroll container in some engines, which desyncs Lenis and breaks sticky. */
+  overflow-x: clip;
+}
+
+/* ---- Lenis ----
+   Required stylesheet for the smooth-scroll runtime. Lenis puts these classes
+   on <html> itself; without the rules they are inert, which is why the page
+   scrolled badly before. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* No Lenis (touch / reduced-motion / before boot): let the browser do it. */
+html:not(.lenis) {
+  scroll-behavior: smooth;
 }
 
 ::selection { background: color-mix(in oklab, var(--color-amber) 40%, transparent); color: #fff; }
@@ -75,8 +108,8 @@ body {
 
 @utility glass {
   background: color-mix(in oklab, #0a0e1a 62%, transparent);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 @utility text-grad {
@@ -138,7 +171,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, html:not(.lenis) { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: .001ms !important;
     animation-iteration-count: 1 !important;

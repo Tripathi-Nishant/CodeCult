@@ -25,17 +25,45 @@ export function ParticleField({ density = 0.00009 }) {
     let running = true;
     const pointer = { x: -9999, y: -9999, active: false };
     const LINK = 150;
+    const LINK2 = LINK * LINK;
+    const POINTER_LINK = 190;
+    const POINTER_LINK2 = POINTER_LINK * POINTER_LINK;
+
+    /* `ctx.shadowBlur` is re-computed by the rasteriser for every single node
+       on every single frame, and it was the most expensive thing on the page.
+       The glow is identical if we bake it into a small sprite once and blit
+       that instead. */
+    const sprite = (rgb, radius) => {
+      const pad = radius * 4;
+      const size = Math.ceil(pad * 2);
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const g = c.getContext('2d');
+      if (!g) return c;
+      const grad = g.createRadialGradient(pad, pad, 0, pad, pad, pad);
+      grad.addColorStop(0, `rgba(${rgb},1)`);
+      grad.addColorStop(0.28, `rgba(${rgb},0.85)`);
+      grad.addColorStop(0.55, `rgba(${rgb},0.18)`);
+      grad.addColorStop(1, `rgba(${rgb},0)`);
+      g.fillStyle = grad;
+      g.beginPath();
+      g.arc(pad, pad, pad, 0, Math.PI * 2);
+      g.fill();
+      return c;
+    };
+    const sprites = { hub: sprite('255,153,0', 3.4), node: sprite('34,211,238', 2.4) };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = rect.width;
       h = rect.height;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(70, Math.max(22, Math.round(w * h * density)));
+      const count = Math.min(52, Math.max(18, Math.round(w * h * density)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -70,32 +98,36 @@ export function ParticleField({ density = 0.00009 }) {
         }
       }
 
-      // links
+      // links -- reject on squared distance so the ~95% of pairs that are out
+      // of range never pay for a sqrt
+      ctx.lineWidth = 0.6;
+      ctx.strokeStyle = 'rgba(100,150,190,0.3)';
+      ctx.beginPath();
       for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i];
           const b = nodes[j];
           const dx = a.x - b.x;
           const dy = a.y - b.y;
-          const d = Math.hypot(dx, dy);
-          if (d > LINK) continue;
-          const alpha = (1 - d / LINK) * 0.3;
-          ctx.strokeStyle = `rgba(100,150,190,${alpha.toFixed(3)})`;
-          ctx.lineWidth = 0.6;
-          ctx.beginPath();
+          const d2 = dx * dx + dy * dy;
+          if (d2 > LINK2) continue;
+          ctx.globalAlpha = 1 - Math.sqrt(d2) / LINK;
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
-          ctx.stroke();
         }
       }
+      ctx.globalAlpha = 1;
+      ctx.stroke();
 
       // pointer links
       if (pointer.active) {
+        ctx.lineWidth = 0.75;
         for (const n of nodes) {
-          const d = Math.hypot(n.x - pointer.x, n.y - pointer.y);
-          if (d > 190) continue;
-          ctx.strokeStyle = `rgba(255,153,0,${((1 - d / 190) * 0.42).toFixed(3)})`;
-          ctx.lineWidth = 0.75;
+          const dx = n.x - pointer.x;
+          const dy = n.y - pointer.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > POINTER_LINK2) continue;
+          ctx.strokeStyle = `rgba(255,153,0,${((1 - Math.sqrt(d2) / POINTER_LINK) * 0.42).toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(pointer.x, pointer.y);
@@ -103,17 +135,15 @@ export function ParticleField({ density = 0.00009 }) {
         }
       }
 
-      // nodes
+      // nodes -- one blit each, no per-node shadow pass
       for (const n of nodes) {
-        const color = n.hub ? '255,153,0' : '34,211,238';
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.hub ? n.r + 1.1 : n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${color},${n.hub ? 0.95 : 0.6})`;
-        ctx.shadowBlur = n.hub ? 14 : 7;
-        ctx.shadowColor = `rgba(${color},0.75)`;
-        ctx.fill();
-        ctx.shadowBlur = 0;
+        const img = n.hub ? sprites.hub : sprites.node;
+        const scale = (n.hub ? n.r + 1.1 : n.r) / (n.hub ? 3.4 : 2.4);
+        const size = img.width * scale;
+        ctx.globalAlpha = n.hub ? 0.95 : 0.68;
+        ctx.drawImage(img, n.x - size / 2, n.y - size / 2, size, size);
       }
+      ctx.globalAlpha = 1;
 
       if (running) raf = requestAnimationFrame(draw);
     };

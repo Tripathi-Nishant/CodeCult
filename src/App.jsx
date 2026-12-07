@@ -9,6 +9,7 @@ import { About } from './components/About';
 import { Stats } from './components/Stats';
 import { Marquee } from './components/Marquee';
 import { Projects } from './components/Projects';
+import { Mentor } from './components/Mentor';
 import { Team } from './components/Team';
 import { Timeline } from './components/Timeline';
 import { Join } from './components/Join';
@@ -41,6 +42,7 @@ export default function App() {
         <Stats />
         <Marquee />
         <Projects />
+        <Mentor />
         <Team />
         <Timeline />
         <Join />

@@ -8,8 +8,8 @@ import { useMotionOK } from '../../hooks/useMotionOK';
 export function Reveal({
   children,
   delay = 0,
-  y = 26,
-  blur = 8,
+  y = 24,
+  blur = 5,
   as = 'div',
   stagger = 0,
   amount = 0.25,
@@ -41,7 +41,7 @@ export function Reveal({
           y: 0,
           filter: 'blur(0px)',
           transition: {
-            duration: 0.72,
+            duration: 0.66,
             delay,
             ease: [0.16, 1, 0.3, 1],
             ...(stagger ? { staggerChildren: stagger, delayChildren: delay } : {}),
@@ -55,13 +55,16 @@ export function Reveal({
   );
 }
 
+/* Items deliberately animate only opacity + transform. Those two are handled
+   on the compositor; `filter: blur()` is not, and a grid of 6 cards all
+   blurring at once while the wheel is moving is what made scrolling stutter.
+   The container below keeps a short blur, so the effect is still there. */
 const itemVariants = {
-  hidden: { opacity: 0, y: 22, filter: 'blur(6px)' },
+  hidden: { opacity: 0, y: 22 },
   shown: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
   },
 };
 

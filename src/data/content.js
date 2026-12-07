@@ -26,6 +26,7 @@ export const socials = {
 export const nav = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Mentor', href: '#mentor' },
   { label: 'Team', href: '#team' },
   { label: 'Journey', href: '#journey' },
   { label: 'Join', href: '#join' },
@@ -243,6 +244,23 @@ export const projects = [
     ],
   },
 ];
+
+/* ----------------------------------------------------------------- mentor */
+/* Faculty mentor. Details transcribed from his bold.pro profile.
+   `photo` is optional -- without one an initials monogram is rendered. */
+export const mentor = {
+  name: 'Dr. Ankur Bhardwaj',
+  role: 'Associate Professor · Faculty Mentor',
+  title: 'Educator · Career Navigator',
+  location: 'Ghaziabad, Uttar Pradesh',
+  bio: 'Our faculty mentor and the reason half of this club knows what a deployment pipeline actually is. He teaches the DevOps and cloud track, reviews our architectures before they reach production, and keeps pushing the collective to build in public.',
+  expertise: ['DevOps', 'AWS', 'CI/CD', 'Docker', 'Kubernetes'],
+  links: {
+    linkedin: 'https://www.linkedin.com/in/dr-ankur-bhardwaj-61ba5154',
+    github: 'https://github.com/ankurbhardwajkiet',
+    blog: 'https://ankurbhardwaj.hashnode.dev',
+  },
+};
 
 /* ------------------------------------------------------------------- team */
 /* TODO: swap in your real members. `photo` is optional — leave it out and a
