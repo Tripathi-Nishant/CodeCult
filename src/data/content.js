@@ -7,7 +7,7 @@
 export const site = {
   name: 'CodeCult',
   // TODO: replace with your actual college / university
-  college: 'NIT Jalandhar',
+  college: 'KIET GROUP OF INSTITUTIONS',
   tagline: 'We don’t just learn the cloud. We build on it.',
   description:
     'CodeCult is a student collective shipping real-world AWS projects — hands-on, in public, one deployment at a time.',
@@ -18,7 +18,7 @@ export const site = {
 
 export const socials = {
   github: 'https://github.com/codecult',
-  linkedin: 'https://linkedin.com/company/codecult',
+  linkedin: 'https://www.linkedin.com/company/codecult-community/about/?viewAsMember=true',
   discord: 'https://discord.gg/codecult',
   email: `mailto:${site.email}`,
 };
@@ -268,15 +268,15 @@ export const mentor = {
 export const team = [
   {
     name: 'Aviral Madhvan',
-    role: 'Founder · Cloud Architect',
+    // role: 'Founder · Cloud Architect',
     certs: ['SAA-C03', 'CLF-C02'],
     focus: 'Serverless & IaC',
     github: 'https://github.com/aviralMadhvan24',
-    linkedin: 'https://linkedin.com/in/',
+    linkedin: 'https://www.linkedin.com/in/aviral-madhvan-801481218/',
   },
   {
     name: 'Arnav Gautam',
-    role: 'DevOps Lead',
+    // role: 'DevOps Lead',
     certs: ['DOP-C02'],
     focus: 'CI/CD & containers',
     github: 'https://github.com/arnavgautam0209',
@@ -284,7 +284,7 @@ export const team = [
   },
   {
     name: 'Ashish Sah',
-    role: 'Data Engineering Lead',
+    // role: 'Data Engineering Lead',
     certs: ['DEA-C01'],
     focus: 'Lakehouse & Athena',
     github: 'https://github.com/Ashish-Sah-2428',
@@ -292,7 +292,7 @@ export const team = [
   },
   {
     name: 'Nishant Tripathi',
-    role: 'Security & IAM',
+    // role: 'Security & IAM',
     certs: ['SCS-C02', 'CLF-C02'],
     focus: 'Least privilege, always',
     github: 'https://github.com/Tripathi-Nishant',
@@ -300,7 +300,7 @@ export const team = [
   },
   {
     name: 'Atharv Gupta',
-    role: 'Frontend & Hosting',
+    // role: 'Frontend & Hosting',
     certs: ['CLF-C02'],
     focus: 'S3 + CloudFront edge',
     github: 'https://github.com/Atharvgupta99',
@@ -308,7 +308,7 @@ export const team = [
   },
   {
     name: 'Vatsala Sahu',
-    role: 'Community & Labs',
+    // role: 'Community & Labs',
     certs: ['CLF-C02'],
     focus: 'Workshops & onboarding',
     github: 'https://github.com/vatsala77',
@@ -316,15 +316,31 @@ export const team = [
   },
   {
     name: 'Rajeev Singh',
-    role: 'Cloud & Infrastructure',
+    // role: 'Cloud & Infrastructure',
     certs: ['CLF-C02'],
     focus: 'Terraform & AWS',
     github: 'https://github.com/RAJEEV-SINGH-rg',
     linkedin: 'https://www.linkedin.com/in/rajeev-singh-5026aa32b/',
   },
   {
+    name: 'Avni Sharma',
+    // role: 'Cloud & Infrastructure',
+    certs: ['CLF-C02'],
+    focus: 'Terraform & AWS',
+    github: 'https://github.com/Avanisharma2005',
+    linkedin: 'https://www.linkedin.com/in/avanisharma25/',
+  },
+  {
+    name: 'Avni Khare',
+    // role: 'Cloud & Infrastructure',
+    certs: ['CLF-C02'],
+    focus: 'Terraform & AWS',
+    github: 'https://github.com/avnikhare',
+    linkedin: 'https://www.linkedin.com/in/avni-khare-314a17328/',
+  },
+  {
     name: 'Anushka Sharma',
-    role: 'Backend & Serverless',
+    // role: 'Backend & Serverless',
     certs: ['CLF-C02'],
     focus: 'Lambda & API Gateway',
     github: 'https://github.com/anushka-sharma2',
@@ -332,7 +348,7 @@ export const team = [
   },
   {
     name: 'Shreya Gupta',
-    role: 'Cloud & DevOps',
+    // role: 'Cloud & DevOps',
     certs: ['CLF-C02'],
     focus: 'Containers & automation',
     github: 'https://github.com/Shreya-Gupta0485',
@@ -340,7 +356,7 @@ export const team = [
   },
   {
     name: 'Arsal Masood',
-    role: 'Cloud & Networking',
+    // role: 'Cloud & Networking',
     certs: ['CLF-C02'],
     focus: 'VPC & edge routing',
     github: 'https://github.com/Aruu4u',
@@ -348,7 +364,7 @@ export const team = [
   },
   {
     name: 'Krishna Gupta',
-    role: 'Cloud & Systems',
+    // role: 'Cloud & Systems',
     certs: ['CLF-C02'],
     focus: 'Linux & cloud tooling',
     github: 'https://github.com/Krishna-gupta11',
